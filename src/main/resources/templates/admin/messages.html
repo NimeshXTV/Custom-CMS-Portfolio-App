@@ -1,0 +1,67 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/admin :: shell(~{::section}, 'Inbox')}"
+>
+  <body>
+    <section>
+      <h1>Contact inbox</h1>
+      <p class="intro">
+        Messages sent through your portfolio. Reply using your email
+        application.
+      </p>
+      <p class="empty" th:if="${inbox.empty}">No messages yet.</p>
+      <article class="message-card" th:each="message:${inbox.content}">
+        <div class="section-title">
+          <h2 th:text="${message.subject}"></h2>
+          <span
+            class="tag"
+            th:text="${message.handled ? 'Handled' : 'New'}"
+          ></span>
+        </div>
+        <p>
+          <strong th:text="${message.name}"></strong> ·
+          <span th:text="${message.email}"></span>
+        </p>
+        <time class="muted" th:text="${message.receivedAt}"></time>
+        <p class="message-body" th:text="${message.message}"></p>
+        <div class="row-actions">
+          <a class="small-button" th:href="'mailto:'+${message.email}"
+            >Reply by email</a
+          >
+          <form
+            th:action="@{/admin/messages/{id}/handled(id=${message.id})}"
+            method="post"
+          >
+            <button
+              class="small-button"
+              type="submit"
+              th:text="${message.handled ? 'Mark as new' : 'Mark handled'}"
+            ></button>
+          </form>
+          <form
+            th:action="@{/admin/messages/{id}/delete(id=${message.id})}"
+            method="post"
+            data-confirm="Delete this message?"
+          >
+            <button class="small-button danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+      <div class="actions">
+        <a
+          th:if="${inbox.hasPrevious()}"
+          th:href="@{/admin/messages(page=${inbox.number-1})}"
+          class="button"
+          >Previous</a
+        ><a
+          th:if="${inbox.hasNext()}"
+          th:href="@{/admin/messages(page=${inbox.number+1})}"
+          class="button"
+          >Next</a
+        >
+      </div>
+    </section>
+  </body>
+</html>

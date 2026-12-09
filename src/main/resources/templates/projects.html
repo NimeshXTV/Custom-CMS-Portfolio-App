@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: shell(~{::main}, 'projects', ${texts['projects.title']})}">
+  <body>
+    <main id="main" tabindex="-1">
+      <section id="projects" class="portfolio-section editorial-section" th:fragment="projectsSection">
+        <h2 th:text="${texts['projects.title']}"></h2>
+        <ul class="editorial-list project-editorial-list" th:if="${!#lists.isEmpty(items)}">
+          <li th:each="item:${items}" th:id="'project-'+${item.id}">
+            <div class="editorial-list-main">
+              <a th:if="${!#strings.isEmpty(item.primaryUrl)}" th:href="${item.primaryUrl}"
+                 target="_blank" rel="noopener noreferrer" th:text="${item.title}"></a>
+              <strong th:if="${#strings.isEmpty(item.primaryUrl)}" th:text="${item.title}"></strong>
+              <p th:text="${item.summary}"></p>
+              <p class="project-technologies" th:if="${!#lists.isEmpty(item.tagList)}">
+                <span th:each="tag, iter:${item.tagList}"
+                      th:text="${tag + (iter.last ? '' : ' · ')}"></span>
+              </p>
+              <a class="project-demo" th:if="${!#strings.isEmpty(item.secondaryUrl)}"
+                 th:href="${item.secondaryUrl}" target="_blank" rel="noopener noreferrer"
+                 th:text="${texts['projects.demo']}"></a>
+            </div>
+          </li>
+        </ul>
+        <p class="empty" th:if="${#lists.isEmpty(items)}" th:text="${texts['site.empty']}"></p>
+        <a class="editorial-more" th:each="social:${socials}"
+           th:if="${social.icon == 'github' and !#strings.isEmpty(social.primaryUrl)}"
+           th:href="${social.primaryUrl}" target="_blank" rel="noopener noreferrer"
+           th:text="${texts['projects.more']}"></a>
+      </section>
+    </main>
+  </body>
+</html>

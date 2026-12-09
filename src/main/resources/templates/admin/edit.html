@@ -1,0 +1,157 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/admin :: shell(~{::section}, 'Edit content')}"
+>
+  <body>
+    <section>
+      <a
+        class="back-link"
+        th:href="@{/admin/content/{kind}(kind=${item.kind})}"
+        th:text="'Back to '+${item.kind.label}"
+      ></a>
+      <h1 th:text="${item.id==null ? 'Add entry' : 'Edit entry'}"></h1>
+      <p class="intro" th:text="${item.kind.label}"></p>
+      <form
+        class="editor-form"
+        th:action="@{/admin/save/{kind}(kind=${item.kind})}"
+        th:object="${item}"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <input
+          th:if="${item.id!=null}"
+          type="hidden"
+          name="id"
+          th:value="${item.id}"
+        />
+        <div class="error" th:if="${#fields.hasErrors('*')}">
+          <p>Please correct the following:</p>
+          <ul>
+            <li th:each="error:${#fields.errors('*')}" th:text="${error}"></li>
+          </ul>
+        </div>
+        <div class="field">
+          <label for="title">Title / name</label>
+          <p class="hint">Shown as the heading for this entry.</p>
+          <input id="title" th:field="*{title}" maxlength="160" required />
+        </div>
+        <div class="field" th:if="${item.kind.name() != 'PROJECT' and item.kind.name() != 'SKILL'}">
+          <label for="subtitle" th:text="${item.kind.name() == 'BLOG' ? 'Reading time' : item.kind.name() == 'SOCIAL' ? 'Address shown to visitors' : item.kind.name() == 'BUILDING' ? 'Status' : 'Organisation'}"></label>
+          <input id="subtitle" th:field="*{subtitle}" maxlength="300" />
+        </div>
+        <input th:if="${item.kind.name() == 'PROJECT' or item.kind.name() == 'SKILL'}" type="hidden" th:field="*{subtitle}" />
+        <div class="field" th:if="${item.kind.name() != 'SOCIAL' and item.kind.name() != 'SKILL'}">
+          <label for="summary" th:text="${item.kind.name() == 'RESPONSIBILITY' or item.kind.name() == 'EDUCATION' or item.kind.name() == 'EXPERIENCE' ? 'Dates / short details' : 'Short description'}"></label>
+          <textarea
+            id="summary"
+            th:field="*{summary}"
+            rows="3"
+            maxlength="3000"
+          ></textarea>
+        </div>
+        <input th:if="${item.kind.name() == 'SOCIAL' or item.kind.name() == 'SKILL'}" type="hidden" th:field="*{summary}" />
+        <div class="field" th:if="${item.kind.name() == 'PROJECT' or item.kind.name() == 'SKILL'}">
+          <label for="tags" th:text="${item.kind.name() == 'PROJECT' ? 'Technologies' : 'Skills'}"></label>
+          <p class="hint">Separate items with commas.</p>
+          <input id="tags" th:field="*{tags}" maxlength="1000" />
+        </div>
+        <input th:if="${item.kind.name() != 'PROJECT' and item.kind.name() != 'SKILL'}" type="hidden" th:field="*{tags}" />
+        <div class="field" th:if="${item.kind.name() == 'PROJECT' or item.kind.name() == 'SOCIAL' or item.kind.name() == 'BUILDING' or item.kind.name() == 'BLOG'}">
+          <label for="primaryUrl" th:text="${item.kind.name() == 'PROJECT' ? 'Repository URL' : item.kind.name() == 'SOCIAL' ? 'Profile URL or email link' : item.kind.name() == 'BLOG' ? 'External article URL (optional)' : 'Project URL (optional)'}"></label>
+          <p class="hint" th:if="${item.kind.name() == 'BLOG'}">Leave blank to open the article on this site.</p>
+          <input id="primaryUrl" th:field="*{primaryUrl}" maxlength="2000" />
+        </div>
+        <input th:if="${item.kind.name() != 'PROJECT' and item.kind.name() != 'SOCIAL' and item.kind.name() != 'BUILDING' and item.kind.name() != 'BLOG'}" type="hidden" th:field="*{primaryUrl}" />
+        <div class="field" th:if="${item.kind.name() == 'PROJECT'}">
+          <label for="secondaryUrl">Live demo link</label>
+          <p class="hint">Optional project demo URL.</p>
+          <input
+            id="secondaryUrl"
+            th:field="*{secondaryUrl}"
+            maxlength="2000"
+          />
+        </div>
+        <input th:if="${item.kind.name() != 'PROJECT'}" type="hidden" th:field="*{secondaryUrl}" />
+        <input type="hidden" th:field="*{linkLabel}" />
+        <div class="field" th:if="${item.kind.name() == 'BLOG' or item.kind.name() == 'RESPONSIBILITY' or item.kind.name() == 'EXPERIENCE' or item.kind.name() == 'EDUCATION'}">
+          <label for="body" th:text="${item.kind.name()=='BLOG' ? 'Article' : 'Bullet points'}">Content</label>
+          <p class="hint" th:if="${item.kind.name()=='BLOG'}">
+            Copy your article on Medium, paste it here, then save. Headings, paragraphs,
+            lists, links, and Medium images are kept. Use the image button if an image
+            does not come through in the copied article.
+          </p>
+          <p class="hint" th:unless="${item.kind.name()=='BLOG'}">
+            One bullet point per line. Used for education, work experience and
+            responsibilities.
+          </p>
+          <div th:if="${item.kind.name()=='BLOG'}" class="article-editor-actions">
+            <button type="button" class="small-button" id="article-add-image">Add image</button>
+            <button type="button" class="small-button" id="article-preview-button">Preview article</button>
+            <input id="article-image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          </div>
+          <div th:if="${item.kind.name()=='BLOG'}" id="article-editor" class="article-rich-editor prose"
+               contenteditable="true" role="textbox" aria-label="Article body" aria-multiline="true"
+               data-placeholder="Paste your Medium article here"></div>
+          <section th:if="${item.kind.name()=='BLOG'}" id="article-preview" class="article-preview" hidden>
+            <h2>Article preview</h2>
+            <div class="prose" id="article-preview-content"></div>
+          </section>
+          <textarea
+            id="body"
+            th:field="*{body}"
+            rows="12"
+            maxlength="60000"
+            th:hidden="${item.kind.name()=='BLOG'}"
+          ></textarea>
+        </div>
+        <input th:if="${item.kind.name() != 'BLOG' and item.kind.name() != 'RESPONSIBILITY' and item.kind.name() != 'EXPERIENCE' and item.kind.name() != 'EDUCATION'}" type="hidden" th:field="*{body}" />
+        <div class="field" th:if="${item.kind.name() == 'BLOG'}">
+          <label for="coverImage">Article photo</label>
+          <p class="hint">Optional PNG or JPEG, up to 5 MB. This appears above the article.</p>
+          <img class="admin-cover-preview" th:if="${hasCover}" th:src="@{/files/{name}(name=${'cover-'+item.id})}" alt="Current article photo" />
+          <input id="coverImage" type="file" name="coverImage" accept="image/png,image/jpeg" />
+        </div>
+        <div class="form-columns">
+          <div class="field" th:if="${item.kind.name() == 'SOCIAL'}">
+            <label for="icon">Icon</label
+            ><select id="icon" th:field="*{icon}">
+              <option
+                th:each="choice:${icons}"
+                th:value="${choice}"
+                th:text="${choice}"
+              ></option>
+            </select>
+          </div>
+          <input th:if="${item.kind.name() != 'SOCIAL'}" type="hidden" th:field="*{icon}" />
+          <div class="field" th:if="${item.kind.name() == 'BLOG'}">
+            <label for="publishedOn">Publication date</label
+            ><input type="date" id="publishedOn" th:field="*{publishedOn}" />
+          </div>
+          <input th:if="${item.kind.name() != 'BLOG'}" type="hidden" th:field="*{publishedOn}" />
+        </div>
+        <input type="hidden" th:field="*{sortOrder}" />
+        <div class="checks">
+          <label
+            ><input type="checkbox" th:field="*{visible}" /> Visible on the
+            public site</label>
+        </div>
+        <input type="hidden" th:field="*{featured}" />
+        <div class="sticky-save">
+          <button type="submit" class="button primary">Save entry</button
+          ><a
+            class="button"
+            th:href="@{/admin/content/{kind}(kind=${item.kind})}"
+            >Cancel</a
+          >
+        </div>
+      </form>
+      <form th:if="${item.kind.name() == 'BLOG' and item.id != null and hasCover}"
+            th:action="@{/admin/edit/{id}/cover/delete(id=${item.id})}" method="post"
+            data-confirm="Remove this article photo?">
+        <button class="small-button danger" type="submit">Remove article photo</button>
+      </form>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/admin :: shell(~{::section}, ${section.title})}">
+  <body>
+    <section>
+      <a class="back-link" href="/admin">← All sections</a>
+      <div class="admin-section-heading">
+        <div>
+          <p class="eyebrow">EDIT SECTION</p>
+          <h1 th:text="${section.title}"></h1>
+          <p class="intro" th:text="${section.description}"></p>
+        </div>
+        <a class="small-button" th:if="${sectionId != 'resume' or hasResume}"
+           th:href="${previewUrl}" target="_blank" rel="noopener">View on site ↗</a>
+      </div>
+
+      <div class="admin-section-layout">
+        <div>
+          <article class="admin-panel" th:if="${section.media == 'portrait'}">
+            <h2>Profile photo</h2>
+            <p class="hint">Choose a PNG or JPEG up to 5 MB. Drag the preview to frame your face, then adjust the zoom.</p>
+            <form class="portrait-editor" th:action="@{/admin/files/portrait}" method="post"
+                  enctype="multipart/form-data" data-portrait-editor
+                  th:attr="data-source=${hasPortrait ? '/admin/files/portrait/source' : ''},data-crop=${portraitCrop}">
+              <input type="hidden" name="returnTo" value="home" />
+              <input type="hidden" name="cropX" value="0.5" />
+              <input type="hidden" name="cropY" value="0.5" />
+              <div class="portrait-editor-layout">
+                <div class="portrait-crop-preview">
+                  <canvas width="300" height="300" aria-label="Portrait crop preview" tabindex="0" hidden></canvas>
+                  <span class="admin-photo-empty" th:unless="${hasPortrait}">Choose a photo to preview</span>
+                </div>
+                <div class="portrait-editor-controls">
+                  <label for="portrait-file">Photo</label>
+                  <input id="portrait-file" type="file" name="file" accept="image/png,image/jpeg"
+                         th:required="${!hasPortrait}" />
+                  <label for="portrait-zoom">Zoom <output for="portrait-zoom">1.5×</output></label>
+                  <input id="portrait-zoom" type="range" name="cropZoom" min="1" max="4" step="0.05" value="1.5" />
+                  <button class="small-button" type="button" data-reset-crop>Reset framing</button>
+                  <button class="button primary" type="submit" th:text="${hasPortrait ? 'Save photo crop' : 'Upload photo'}"></button>
+                </div>
+              </div>
+            </form>
+            <form th:if="${hasPortrait}" th:action="@{/admin/files/portrait/delete}"
+                  method="post" data-confirm="Remove the home photo?">
+              <input type="hidden" name="returnTo" value="home" />
+              <button class="small-button danger" type="submit">Remove photo</button>
+            </form>
+          </article>
+
+          <article class="admin-panel" th:if="${section.media == 'resume'}">
+            <h2>Resume PDF</h2>
+            <p class="hint">Visitors get this PDF immediately when they click Resume. Upload a PDF, up to 5 MB.</p>
+            <p th:text="${hasResume ? 'A resume is ready for visitors.' : 'No resume uploaded yet.'}"></p>
+            <div class="admin-file-links" th:if="${hasResume}">
+              <a class="small-button" href="/resume">Download current PDF ↓</a>
+            </div>
+            <form th:action="@{/admin/files/resume}" method="post" enctype="multipart/form-data">
+              <input type="hidden" name="returnTo" value="resume" />
+              <label for="resume-file">Choose PDF</label>
+              <input id="resume-file" type="file" name="file" accept="application/pdf,.pdf" required />
+              <button class="button primary" type="submit" th:text="${hasResume ? 'Replace resume' : 'Upload resume'}"></button>
+            </form>
+            <form th:if="${hasResume}" th:action="@{/admin/files/resume/delete}"
+                  method="post" data-confirm="Remove the public resume download?">
+              <input type="hidden" name="returnTo" value="resume" />
+              <button class="small-button danger" type="submit">Remove resume</button>
+            </form>
+          </article>
+
+          <article class="admin-panel" th:if="${!#maps.isEmpty(section.fields)}">
+            <h2>Words on the page</h2>
+            <p class="hint">Change the text and save it to update the public site.</p>
+            <form class="admin-section-form" th:action="@{/admin/section/{id}/text(id=${sectionId})}" method="post">
+              <div class="field" th:each="field:${section.fields}">
+                <label th:for="${field.key}" th:text="${field.value}"></label>
+                <textarea th:id="${field.key}" th:name="${field.key}"
+                          th:text="${texts[field.key]}" rows="2" maxlength="10000"></textarea>
+              </div>
+              <button class="button primary" type="submit">Save changes</button>
+            </form>
+          </article>
+        </div>
+
+        <div th:if="${!#maps.isEmpty(collections)}">
+          <article class="admin-panel" th:each="collection:${collections}">
+            <div class="admin-panel-heading">
+              <h2 th:text="${collection.key.label}"></h2>
+              <a class="small-button" th:href="@{/admin/content/{kind}/new(kind=${collection.key})}">+ Add</a>
+            </div>
+            <p class="hint">Open an entry to edit its content. Manage lets you reorder or hide entries.</p>
+            <div class="admin-entry-list">
+              <a th:each="item:${collection.value}" th:href="@{/admin/edit/{id}(id=${item.id})}">
+                <span th:text="${item.title}"></span>
+                <small th:unless="${item.visible}">Hidden</small>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p th:if="${#lists.isEmpty(collection.value)}">No entries yet.</p>
+            </div>
+            <a class="admin-manage-link" th:href="@{/admin/content/{kind}(kind=${collection.key})}">Manage order and visibility →</a>
+          </article>
+        </div>
+      </div>
+      <p th:if="${sectionId == 'contact'}"><a class="admin-manage-link" href="/admin/messages">Open message inbox →</a></p>
+    </section>
+  </body>
+</html>

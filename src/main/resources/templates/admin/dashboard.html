@@ -1,0 +1,25 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/admin :: shell(~{::section}, 'Dashboard')}"
+>
+  <body>
+    <section>
+      <p class="eyebrow">PORTFOLIO EDITOR</p>
+      <h1>Edit your site</h1>
+      <p class="intro">Choose the part of your portfolio you want to update.</p>
+      <div class="admin-section-grid">
+        <a class="admin-section-card" th:each="entry:${sections}"
+           th:href="@{/admin/section/{id}(id=${entry.key})}">
+          <span class="admin-section-name" th:text="${entry.value.title}"></span>
+          <span class="admin-section-description" th:text="${entry.value.description}"></span>
+          <span class="admin-section-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <a class="admin-inbox-link" href="/admin/messages">
+        <span>Inbox</span><span th:text="${unread} + ' unread'"></span><span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </body>
+</html>

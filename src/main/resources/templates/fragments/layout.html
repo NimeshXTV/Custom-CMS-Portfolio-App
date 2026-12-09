@@ -1,0 +1,179 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:fragment="shell(content, active, title)"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" th:content="${texts['site.description']}" />
+    <title th:text="${title}+' · '+${texts['site.name']}">Portfolio</title>
+    <link rel="stylesheet" href="/css/portfolio.css" />
+    <script src="/js/theme.js"></script>
+    <script defer src="/js/site.js"></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10H4V10m5 10v-7h6v7" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="1" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M14 4h6v6m0-6L9 15M11 5H4v15h15v-7" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </symbol>
+      <symbol id="i-bank" viewBox="0 0 24 24">
+        <path d="m2 8 10-5 10 5H2Zm2 12h16M6 9v8m6-8v8m6-8v8M3 17h18v3H3z" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <rect x="3" y="13" width="4" height="8" rx="1" />
+        <rect x="10" y="8" width="4" height="13" rx="1" />
+        <rect x="17" y="3" width="4" height="18" rx="1" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path
+          d="M14 15H8l-4 3v-5H2V3h15v10h-3v2Zm3-8h5v13h-3v3l-4-3H9v-3M6 7h.1M10 7h.1M14 7h.1"
+        />
+      </symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24">
+        <path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13-2 6 6 0 0 1 0 12Z" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m7 5-6 7 6 7m10-14 6 7-6 7M14 3l-4 18" />
+      </symbol>
+      <symbol id="i-skill-algorithm" viewBox="0 0 24 24">
+        <circle cx="12" cy="4" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="12" cy="19" r="2" /><circle cx="19" cy="19" r="2" />
+        <path d="M12 6v5M5 17v-6h14v6M12 11v6" />
+      </symbol>
+      <symbol id="i-skill-system" viewBox="0 0 24 24">
+        <rect x="8" y="2" width="8" height="6" rx="1" /><rect x="2" y="16" width="8" height="6" rx="1" /><rect x="14" y="16" width="8" height="6" rx="1" />
+        <path d="M12 8v4M6 16v-4h12v4" />
+      </symbol>
+      <symbol id="i-skill-oop" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="8" y="13" width="8" height="8" rx="1" />
+        <path d="M7 11v2m10-2v2" />
+      </symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="14" rx="2" />
+        <path d="M8 7V3h8v4M3 12c6 4 12 4 18 0m-9 1v4" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="7" r="4" />
+        <path
+          d="M2 22v-4a7 7 0 0 1 14 0v4M17 3a4 4 0 0 1 0 8m3 11v-4a7 7 0 0 0-3-5"
+        />
+      </symbol>
+      <symbol id="i-graduation" viewBox="0 0 24 24">
+        <path d="m1 8 11-5 11 5-11 5L1 8Zm4 3v7l7 3 7-3v-7m4-3v9" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M9 20c-4 1-4-2-6-2m14 4v-4a4 4 0 0 0-1-3c4 0 6-2 6-5a5 5 0 0 0-2-4 5 5 0 0 0 0-4s-2 0-4 2a12 12 0 0 0-7 0C7 2 5 2 5 2a5 5 0 0 0 0 4 5 5 0 0 0-2 4c0 3 2 5 6 5a4 4 0 0 0-1 3v4"
+        />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <path d="M4 9v12M4 3v1M10 21V9m0 5a5 5 0 0 1 10 0v7" stroke-width="3" />
+      </symbol>
+      <symbol id="i-bluesky" viewBox="0 0 24 24">
+        <path d="M12 11.2C10.2 8.5 6.6 4.8 4.2 3.2 1.9 1.7 1.9 5.1 1.9 6.8c0 3.1.4 5.3 3.4 5.7-2.4.4-3.1 2.1-2.8 3.9.6 3.7 4.4 4.5 7.2 1.4L12 14.7l2.3 2.6c2.8 3.1 6.6 2.3 7.2-1.4.3-1.8-.4-3.5-2.8-3.9 3-.4 3.4-2.6 3.4-5.7 0-1.7 0-5.1-2.3-3.6-2.4 1.6-6 5.3-7.8 8Z" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M3 3h5l13 18h-5L3 3Zm0 18 7-8m4-2 7-8" />
+      </symbol>
+      <symbol id="i-medium" viewBox="0 0 24 24">
+        <path
+          d="M2 20V4l10 14L22 4v16M2 4h4m12 0h4M1 20h5m12 0h5"
+          stroke-width="2.4"
+        />
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#main" th:text="${texts['site.skip']}"></a>
+    <header class="mobile-header">
+      <a href="/" th:text="${texts['site.name']}"></a
+      ><button
+        class="icon-button"
+        id="menu-toggle"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        th:aria-label="${texts['site.menu']}"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+      </button>
+    </header>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" th:text="${texts['site.name']}"></a>
+      <nav aria-label="Main navigation">
+        <a href="/#home" th:classappend="${active == 'home'} ? 'active'"
+           th:attr="aria-current=${active == 'home'} ? 'page' : null"
+          ><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg
+          ><span th:text="${texts['nav.home']}"></span></a>
+        <a href="/#blog" th:classappend="${active == 'blog'} ? 'active'"
+           th:attr="aria-current=${active == 'blog'} ? 'page' : null"
+          ><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg
+          ><span th:text="${texts['blog.listTitle']}"></span></a>
+        <a href="/#projects" th:classappend="${active == 'projects'} ? 'active'"
+           th:attr="aria-current=${active == 'projects'} ? 'page' : null"
+          ><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg
+          ><span th:text="${texts['nav.projects']}"></span></a>
+        <a href="/#building"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg
+          ><span th:text="${texts['building.title']}"></span></a>
+        <a href="/#contact" th:classappend="${active == 'contact'} ? 'active'"
+           th:attr="aria-current=${active == 'contact'} ? 'page' : null"
+          ><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg
+          ><span th:text="${texts['contact.listTitle']}"></span></a>
+      </nav>
+      <div class="social-nav">
+        <p th:text="${texts['site.connect']}"></p>
+        <a th:each="item:${socials}" th:if="${!#strings.isEmpty(item.primaryUrl)}"
+           th:href="${item.primaryUrl}" target="_blank" rel="noopener noreferrer"
+          ><svg class="icon" aria-hidden="true"><use th:href="'#i-'+${item.icon}" /></svg
+          ><span th:text="${item.title}"></span></a>
+      </div>
+    </aside>
+    <div class="page">
+      <div class="top-actions">
+        <button id="sidebar-toggle" class="icon-button sidebar-toggle" type="button"
+                aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+        <button id="theme-toggle" class="icon-button" type="button"
+                th:aria-label="${texts['site.theme']}" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+      </div>
+      <th:block th:replace="${content}" />
+      <footer class="footer">
+        <span th:text="${texts['site.footer']}"></span>
+        <span class="footer-clock"><time id="india-time" aria-label="Current time in India"></time>
+          <span th:text="${texts['site.location']}"></span></span>
+      </footer>
+    </div>
+  </body>
+</html>

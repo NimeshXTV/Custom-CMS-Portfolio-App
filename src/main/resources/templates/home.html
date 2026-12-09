@@ -1,0 +1,68 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell(~{::main}, 'home', ${texts['nav.home']})}"
+>
+  <body>
+    <main id="main" tabindex="-1">
+      <section id="home" class="portfolio-section home-section">
+        <div class="home-content">
+          <div class="home-profile">
+            <div class="home-avatar">
+              <img th:if="${hasPortrait}" src="/files/portrait" th:alt="${texts['home.name']}" />
+              <svg th:unless="${hasPortrait}" class="icon" aria-hidden="true"><use href="#i-code" /></svg>
+            </div>
+            <div>
+              <p class="home-greeting" th:text="${texts['home.eyebrow']}"></p>
+              <h1 th:text="${texts['home.name']}"></h1>
+              <p class="home-role" th:text="${texts['home.headline']}"></p>
+              <div class="home-socials" aria-label="Social links">
+                <a th:each="item:${socials}" th:if="${!#strings.isEmpty(item.primaryUrl)}"
+                   th:href="${item.primaryUrl}" th:aria-label="${item.title}"
+                   target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use th:href="'#i-'+${item.icon}" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="home-about">
+            <h2 th:text="${texts['home.about']}"></h2>
+            <p th:text="${texts['home.intro']}"></p>
+            <p th:text="${texts['home.focus']}"></p>
+            <div class="home-links">
+              <a href="#blog" th:text="${texts['home.allPosts']}"></a>
+              <a href="#projects" th:text="${texts['home.allProjects']}"></a>
+              <a href="/resume" th:text="${texts['home.resume']}"></a>
+              <a href="#contact" th:text="${texts['home.contact']}"></a>
+            </div>
+          </div>
+        </div>
+        <section class="section responsibilities">
+          <h2 th:text="${texts['home.responsibilities']}"></h2>
+          <div class="timeline">
+            <article class="timeline-entry" th:each="item:${responsibilities}">
+              <h3 th:text="${item.title}"></h3>
+              <p th:text="${item.subtitle}"></p>
+              <p class="muted" th:text="${item.summary}"></p>
+              <details class="responsibility-details" th:if="${!#lists.isEmpty(item.bullets)}">
+                <summary><span class="details-closed">View details</span><span class="details-open">Hide details</span></summary>
+                <div class="responsibility-details-content">
+                  <ul>
+                    <li th:each="bullet:${item.bullets}" th:text="${bullet}"></li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+          </div>
+          <p class="empty" th:if="${#lists.isEmpty(responsibilities)}"
+             th:text="${texts['site.empty']}"></p>
+        </section>
+      </section>
+      <th:block th:replace="~{blog :: blogSection}" />
+      <th:block th:replace="~{projects :: projectsSection}" />
+      <th:block th:replace="~{building :: buildingSection}" />
+      <th:block th:replace="~{contact :: contactSection}" />
+    </main>
+  </body>
+</html>

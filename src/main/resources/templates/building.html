@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <section id="building" class="portfolio-section editorial-section"
+             th:fragment="buildingSection">
+      <h2 th:text="${texts['building.title']}"></h2>
+      <ul class="editorial-list" th:if="${!#lists.isEmpty(building)}">
+        <li th:each="item:${building}">
+          <div class="editorial-list-main">
+            <a th:if="${!#strings.isEmpty(item.primaryUrl)}" th:href="${item.primaryUrl}"
+               target="_blank" rel="noopener noreferrer" th:text="${item.title}"></a>
+            <strong th:if="${#strings.isEmpty(item.primaryUrl)}" th:text="${item.title}"></strong>
+            <p th:if="${!#strings.isEmpty(item.summary)}" th:text="${item.summary}"></p>
+          </div>
+          <span class="editorial-meta" th:text="${item.subtitle}"></span>
+        </li>
+      </ul>
+      <p class="empty" th:if="${#lists.isEmpty(building)}" th:text="${texts['site.empty']}"></p>
+      <a class="editorial-more" th:if="${github != null}" th:href="${github.primaryUrl}"
+         target="_blank" rel="noopener noreferrer" th:text="${texts['building.more']}"></a>
+    </section>
+  </body>
+</html>

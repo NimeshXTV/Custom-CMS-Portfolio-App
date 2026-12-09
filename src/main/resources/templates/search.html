@@ -1,0 +1,49 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell(~{::main}, '', ${texts['search.title']})}"
+>
+  <body>
+    <main id="main" tabindex="-1">
+      <h1 th:text="${texts['search.title']}"></h1>
+      <form class="search-form" action="/search" method="get">
+        <label
+          class="sr-only"
+          for="query"
+          th:text="${texts['search.title']}"
+        ></label
+        ><input
+          id="query"
+          name="q"
+          th:value="${query}"
+          maxlength="100"
+          th:placeholder="${texts['search.placeholder']}"
+          autofocus
+        /><button
+          class="button primary"
+          type="submit"
+          th:text="${texts['search.submit']}"
+        ></button>
+      </form>
+      <h2
+        th:if="${!#strings.isEmpty(query)}"
+        th:text="${texts['search.results']}"
+      ></h2>
+      <p
+        class="empty"
+        th:if="${!#strings.isEmpty(query) and #lists.isEmpty(results)}"
+        th:text="${texts['search.empty']}"
+      ></p>
+      <article class="compact-item" th:each="item:${results}">
+        <h3>
+          <a
+            th:href="${item.kind.name() == 'BLOG' ? item.publicUrl : '/projects#project-'+item.id}"
+            th:text="${item.title}"
+          ></a>
+        </h3>
+        <p th:text="${item.summary}"></p>
+      </article>
+    </main>
+  </body>
+</html>

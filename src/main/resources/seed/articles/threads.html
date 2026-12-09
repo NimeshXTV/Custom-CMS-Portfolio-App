@@ -1,0 +1,11 @@
+<figure><img src="/images/articles/threads.svg" alt="Twenty clients queue through a bounded pool of five worker threads" loading="eager"><figcaption>A bounded worker pool makes resource use predictable.</figcaption></figure>
+<h2>The first version of a socket server</h2>
+<p>A small Java server often begins with a loop: accept a socket, start a thread, and let that thread handle the client. It is easy to write and useful for learning. With a handful of connections, it may appear to work perfectly. Under load, the number of threads grows with the number of clients, even when many clients are simply waiting for I/O.</p>
+<p>Each platform thread needs memory and scheduling time. Enough connections can exhaust those resources before the server reaches its useful processing limit. A slow client can also keep a thread occupied far longer than expected.</p>
+<h2>Put a limit on concurrency</h2>
+<p>A fixed worker pool reuses a limited number of threads. In a simple experiment with twenty clients and five workers, five requests run while the rest wait. Once a worker finishes, it takes another request. The improvement is a clear upper bound on active work.</p>
+<p>The queue must be bounded too. An unlimited queue merely moves the overload problem from threads to memory and latency. A production server needs sensible connection limits, timeouts, and a rejection or backpressure policy when full. The right pool size depends on whether work is mostly CPU time or I/O waiting, and should be measured.</p>
+<h2>Event loops and newer options</h2>
+<p>For workloads dominated by waiting on sockets, an event loop can react to readiness events without assigning a thread to every idle connection. That model scales differently but requires the application to avoid blocking the event loop. Java virtual threads are another option for straightforward blocking code at a lower per-thread cost; they still do not make an overloaded database or remote service faster.</p>
+<h2>What building the server taught me</h2>
+<p>The lesson is that concurrency has a budget. Once I could see connections, workers, queues, and timeouts separately, the architecture of real web servers made more sense. The simplest useful design is one that admits its limits and behaves predictably when it reaches them.</p>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/admin :: shell(~{::section}, 'Manage content')}"
+>
+  <body>
+    <section>
+      <a class="back-link" th:href="@{/admin/section/{section}(section=${parentSection})}">← Back to section</a>
+      <div class="section-title">
+        <h1 th:text="${kind.label}"></h1>
+        <a
+          class="button primary"
+          th:href="@{/admin/content/{kind}/new(kind=${kind})}"
+          >Add entry</a
+        >
+      </div>
+      <p class="muted">
+        The order here is the order shown on the site. Hidden entries are
+        visible only in admin.
+      </p>
+      <div class="admin-list">
+        <article class="admin-list-row" th:each="item:${items}">
+          <div>
+            <h2>
+              <a
+                th:href="@{/admin/edit/{id}(id=${item.id})}"
+                th:text="${item.title}"
+              ></a>
+            </h2>
+            <p>
+              <span
+                class="tag"
+                th:text="${item.visible ? 'Visible' : 'Draft / hidden'}"
+              ></span>
+              <span class="tag" th:if="${item.featured}">Featured</span>
+            </p>
+          </div>
+          <div class="row-actions">
+            <form th:action="@{/admin/move/{id}(id=${item.id})}" method="post">
+              <input type="hidden" name="direction" value="-1" /><button
+                class="small-button"
+                type="submit"
+                th:aria-label="'Move '+${item.title}+' up'"
+              >
+                Up
+              </button>
+            </form>
+            <form th:action="@{/admin/move/{id}(id=${item.id})}" method="post">
+              <input type="hidden" name="direction" value="1" /><button
+                class="small-button"
+                type="submit"
+                th:aria-label="'Move '+${item.title}+' down'"
+              >
+                Down
+              </button>
+            </form>
+            <a class="small-button" th:href="@{/admin/edit/{id}(id=${item.id})}"
+              >Edit</a
+            >
+            <form
+              th:action="@{/admin/delete/{id}(id=${item.id})}"
+              method="post"
+              data-confirm="Delete this entry? This cannot be undone."
+            >
+              <button class="small-button danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </article>
+      </div>
+      <p class="empty" th:if="${#lists.isEmpty(items)}">
+        No entries yet. Add the first one.
+      </p>
+    </section>
+  </body>
+</html>

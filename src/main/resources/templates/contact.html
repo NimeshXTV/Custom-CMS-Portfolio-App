@@ -1,0 +1,151 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell(~{::main}, 'contact', ${texts['contact.title']})}"
+>
+  <body>
+    <main id="main" tabindex="-1">
+      <section id="contact" class="portfolio-section" th:fragment="contactSection">
+      <h2 th:text="${texts['contact.listTitle']}"></h2>
+      <p class="intro" th:text="${texts['contact.intro']}"></p>
+      <div class="contact-grid section">
+        <section>
+          <h2 th:text="${texts['contact.details']}"></h2>
+          <a
+            class="contact-link"
+            th:each="item:${socials}"
+            th:if="${!#strings.isEmpty(item.primaryUrl)}"
+            th:href="${item.primaryUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="contact-icon" aria-hidden="true"><svg class="icon">
+              <use th:href="'#i-'+${item.icon}" />
+            </svg></span>
+            <div>
+              <h3 th:text="${item.title}"></h3>
+              <p th:text="${item.subtitle}"></p>
+            </div>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-link" /></svg
+          ></a>
+        </section>
+        <section>
+          <h2 th:text="${texts['contact.form']}"></h2>
+          <div
+            class="notice"
+            role="status"
+            th:if="${sent}"
+            th:text="${texts['contact.success']}"
+          ></div>
+          <div
+            class="error"
+            role="alert"
+            th:if="${limited}"
+            th:text="${texts['contact.rateLimit']}"
+          ></div>
+          <form
+            th:action="@{/contact}"
+            th:object="${messageForm}"
+            method="post"
+          >
+            <div
+              class="error"
+              role="alert"
+              th:if="${#fields.hasErrors('*')}"
+              th:text="${texts['contact.validation']}"
+            ></div>
+            <div class="honey" aria-hidden="true">
+              <label for="website">Website</label
+              ><input
+                id="website"
+                type="text"
+                th:field="*{website}"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="name" th:text="${texts['contact.name']}"></label
+              ><input
+                id="name"
+                th:field="*{name}"
+                type="text"
+                maxlength="100"
+                required
+                th:placeholder="${texts['contact.namePlaceholder']}"
+                aria-describedby="name-error"
+              />
+              <p
+                class="field-error"
+                id="name-error"
+                th:if="${#fields.hasErrors('name')}"
+                th:text="${texts['contact.required']}"
+              ></p>
+            </div>
+            <div class="field">
+              <label for="email" th:text="${texts['contact.email']}"></label
+              ><input
+                id="email"
+                th:field="*{email}"
+                type="email"
+                maxlength="254"
+                required
+                th:placeholder="${texts['contact.emailPlaceholder']}"
+                aria-describedby="email-error"
+              />
+              <p
+                class="field-error"
+                id="email-error"
+                th:if="${#fields.hasErrors('email')}"
+                th:text="${texts['contact.required']}"
+              ></p>
+            </div>
+            <div class="field">
+              <label for="subject" th:text="${texts['contact.subject']}"></label
+              ><input
+                id="subject"
+                th:field="*{subject}"
+                type="text"
+                maxlength="200"
+                required
+                th:placeholder="${texts['contact.subjectPlaceholder']}"
+                aria-describedby="subject-error"
+              />
+              <p
+                class="field-error"
+                id="subject-error"
+                th:if="${#fields.hasErrors('subject')}"
+                th:text="${texts['contact.required']}"
+              ></p>
+            </div>
+            <div class="field">
+              <label for="message" th:text="${texts['contact.message']}"></label
+              ><textarea
+                id="message"
+                th:field="*{message}"
+                rows="6"
+                maxlength="5000"
+                required
+                th:placeholder="${texts['contact.messagePlaceholder']}"
+                aria-describedby="message-error"
+              ></textarea>
+              <p
+                class="field-error"
+                id="message-error"
+                th:if="${#fields.hasErrors('message')}"
+                th:text="${texts['contact.required']}"
+              ></p>
+            </div>
+            <button class="button primary" type="submit">
+              <span th:text="${texts['contact.send']}"></span
+              ><svg class="icon" aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg>
+            </button>
+          </form>
+        </section>
+      </div>
+      </section>
+    </main>
+  </body>
+</html>

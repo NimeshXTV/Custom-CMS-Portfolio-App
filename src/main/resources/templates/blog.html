@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: shell(~{::main}, 'blog', ${texts['blog.title']})}">
+  <body>
+    <main id="main" tabindex="-1">
+      <section id="blog" class="portfolio-section editorial-section" th:fragment="blogSection">
+        <h2 th:text="${texts['blog.listTitle']}"></h2>
+        <ul class="editorial-list" th:if="${!#lists.isEmpty(posts)}">
+          <li th:each="item:${posts}">
+            <div class="editorial-list-main">
+              <a th:href="${item.publicUrl}" th:target="${#strings.isEmpty(item.primaryUrl) ? '_self' : '_blank'}"
+                 rel="noopener noreferrer" th:text="${item.title}"></a>
+              <p th:if="${!#strings.isEmpty(item.summary)}" th:text="${item.summary}"></p>
+            </div>
+            <span class="editorial-meta" th:if="${!#strings.isEmpty(item.subtitle)}" th:text="${item.subtitle}"></span>
+            <time class="editorial-meta" th:if="${#strings.isEmpty(item.subtitle) and item.publishedOn != null}"
+                  th:datetime="${item.publishedOn}"
+                  th:text="${#temporals.format(item.publishedOn,'MMM d, yyyy')}"></time>
+          </li>
+        </ul>
+        <p class="empty" th:if="${#lists.isEmpty(posts)}" th:text="${texts['site.empty']}"></p>
+        <a class="editorial-more" th:each="social:${socials}"
+           th:if="${social.icon == 'medium' and !#strings.isEmpty(social.primaryUrl)}"
+           th:href="${social.primaryUrl}" target="_blank" rel="noopener noreferrer"
+           th:text="${texts['blog.more']}"></a>
+      </section>
+    </main>
+  </body>
+</html>

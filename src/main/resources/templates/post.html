@@ -1,0 +1,29 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: shell(~{::main}, 'blog', ${post.title})}"
+>
+  <body>
+    <main id="main" tabindex="-1">
+      <a class="back-link article-back" href="/#blog" aria-label="Back to all posts">
+        <span aria-hidden="true">←</span>
+        <span th:text="${texts['blog.back']}">All posts</span>
+      </a>
+      <article class="article">
+        <h1 th:text="${post.title}"></h1>
+        <time
+          th:if="${post.publishedOn!=null}"
+          th:text="${#temporals.format(post.publishedOn,'MMM d, yyyy')}"
+        ></time>
+        <span class="article-read-time" th:if="${!#strings.isEmpty(post.subtitle)}" th:text="${post.subtitle}"></span>
+        <p class="intro" th:text="${post.summary}"></p>
+        <figure class="article-cover" th:if="${hasCover}">
+          <img th:src="@{/files/{name}(name=${'cover-'+post.id})}"
+               th:alt="${post.title}" />
+        </figure>
+        <div class="prose" th:utext="${post.displayBody}"></div>
+      </article>
+    </main>
+  </body>
+</html>

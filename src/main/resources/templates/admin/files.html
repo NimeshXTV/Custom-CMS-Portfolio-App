@@ -1,0 +1,57 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{fragments/admin :: shell(~{::section}, 'Files')}"
+>
+  <body>
+    <section>
+      <h1>Resume & portrait</h1>
+      <p class="intro">
+        Files are saved in the database and survive application restarts and
+        deployments. Maximum 5 MB each.
+      </p>
+      <div class="admin-grid">
+        <article class="admin-card">
+          <h2>Resume PDF</h2>
+          <p
+            th:text="${hasResume ? 'A resume is available.' : 'No resume uploaded yet.'}"
+          ></p>
+          <a th:if="${hasResume}" href="/files/resume"
+            >Download current resume</a
+          >
+          <form
+            th:action="@{/admin/files/resume}"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <div class="field">
+              <label for="resume-file">Choose PDF</label
+              ><input
+                id="resume-file"
+                type="file"
+                name="file"
+                accept="application/pdf,.pdf"
+                required
+              />
+            </div>
+            <button class="button primary" type="submit">Upload resume</button>
+          </form>
+          <form
+            th:if="${hasResume}"
+            th:action="@{/admin/files/resume/delete}"
+            method="post"
+            data-confirm="Remove the resume download?"
+          >
+            <button class="small-button danger" type="submit">Remove</button>
+          </form>
+        </article>
+        <article class="admin-card">
+          <h2>Home portrait</h2>
+          <p>Crop and zoom your profile photo in the Home editor.</p>
+          <a class="button primary" href="/admin/section/home">Edit profile photo →</a>
+        </article>
+      </div>
+    </section>
+  </body>
+</html>

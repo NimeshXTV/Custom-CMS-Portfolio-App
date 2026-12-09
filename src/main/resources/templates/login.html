@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Sign in · Portfolio admin</title>
+    <link rel="stylesheet" href="/css/portfolio.css" />
+    <script src="/js/theme.js"></script>
+  </head>
+  <body class="login-body">
+    <main class="login-card">
+      <a class="back-link" href="/">Back to portfolio</a>
+      <p class="eyebrow">PORTFOLIO ADMIN</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to manage your content.</p>
+      <p class="error" role="alert" th:if="${param.error}">
+        The username or password was incorrect.
+      </p>
+      <p class="notice" role="status" th:if="${param.logout}">
+        You have signed out.
+      </p>
+      <form th:action="@{/login}" method="post">
+        <div class="field">
+          <label for="username">Username</label
+          ><input
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+            autofocus
+          />
+        </div>
+        <div class="field">
+          <label for="password">Password</label
+          ><input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+    </main>
+  </body>
+</html>
