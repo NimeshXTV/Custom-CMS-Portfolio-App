@@ -26,34 +26,36 @@ A personal portfolio and content-management system built with Spring Boot. It co
 
 ## Application Flow
 
-```mermaid
-flowchart TD
-    Visitor[Visitor] --> Portfolio[Public Portfolio]
-    Portfolio --> Home[Homepage]
-    Portfolio --> Writings[Writings]
-    Portfolio --> Projects[Projects]
-    Portfolio --> Contact[Contact]
-
-    Admin[Administrator] --> Login[Admin Login]
-    Login --> Dashboard[Admin Dashboard]
-
-    Dashboard --> Content[Manage Content]
-    Content --> Articles[Articles]
-    Content --> ProjectData[Projects]
-    Content --> Profile[Profile and Experience]
-    Content --> Media[Images and Resume]
-
-    Articles --> Database[(PostgreSQL)]
-    ProjectData --> Database
-    Profile --> Database
-    Media --> Database
-
-    Portfolio --> Application[Spring Boot Application]
-    Dashboard --> Application
-    Application --> Database
-
-    Application --> Health[/health]
-    Health --> Monitor[UptimeRobot]
+```text
+┌──────────────┐       ┌──────────────────┐
+│   Visitor    │       │  Administrator   │
+└──────┬───────┘       └────────┬─────────┘
+       │                        │
+       v                        v
+┌──────────────┐       ┌──────────────────┐
+│Public Website│       │   Admin Login    │
+│Home          │       └────────┬─────────┘
+│Writings      │                │
+│Projects      │                v
+└──────┬───────┘       ┌──────────────────┐
+       │                │ Admin Dashboard │
+       │                │ Articles        │
+       │                │ Projects        │
+       │                │ Profile / Media │
+       │                └────────┬─────────┘
+       └──────────────┬─────────┘
+                      v
+            ┌────────────────────┐
+            │ Spring Boot App    │
+            └─────────┬──────────┘
+                      v
+            ┌────────────────────┐
+            │ PostgreSQL Database│
+            └─────────┬──────────┘
+                      v
+            ┌────────────────────┐
+            │ /health → UptimeRobot │
+            └────────────────────┘
 ```
 
 ## Architecture
