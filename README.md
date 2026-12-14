@@ -2,6 +2,12 @@
 
 A personal portfolio and content-management system built with Spring Boot. It combines a public developer portfolio with an authenticated admin dashboard for managing articles, projects, profile content, images, and resume files.
 
+## 🎥 Project Demo
+
+[![Watch the Demo](https://img.youtube.com/vi/0WvK4UNiSeY/maxresdefault.jpg)](https://youtu.be/0WvK4UNiSeY)
+
+Click the thumbnail above to watch the complete project demonstration.
+
 ## Features
 
 - Public portfolio homepage
