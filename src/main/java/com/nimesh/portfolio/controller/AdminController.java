@@ -88,6 +88,19 @@ public class AdminController {
     model.addAttribute("sectionId", sectionId);
     model.addAttribute("section", section);
     model.addAttribute("collections", collections);
+    Map<String, String> primaryFields = new LinkedHashMap<>();
+    Map<String, String> extraFields = new LinkedHashMap<>();
+    if ("site".equals(sectionId)) {
+      Set<String> primaryKeys = Set.of("site.description", "site.footer", "site.location");
+      section.fields().forEach((key, label) -> {
+        if (primaryKeys.contains(key)) primaryFields.put(key, label);
+        else extraFields.put(key, label);
+      });
+    } else {
+      primaryFields.putAll(section.fields());
+    }
+    model.addAttribute("primaryFields", primaryFields);
+    model.addAttribute("extraFields", extraFields);
     if ("home".equals(sectionId))
       model.addAttribute("portraitCrop", assets.findById("portrait-crop")
           .map(asset -> new String(asset.getData(), java.nio.charset.StandardCharsets.UTF_8))

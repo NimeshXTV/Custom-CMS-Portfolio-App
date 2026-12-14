@@ -1066,6 +1066,20 @@ svg {
 .portrait-editor-controls .button, .portrait-editor-controls .small-button { justify-self: start; }
 .admin-section-form .field { margin-bottom: 18px; }
 .admin-section-form textarea { min-height: 56px; resize: vertical; }
+.admin-extra-fields {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 4px;
+  margin: 2px 0 22px;
+}
+.admin-extra-fields summary {
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.admin-extra-fields summary span { color: var(--muted); font-weight: 400; }
+.admin-extra-fields > .hint { margin: 14px 0; }
+.admin-extra-fields .field:first-of-type { margin-top: 18px; }
 .admin-entry-list { margin: 16px 0; border-top: 1px solid var(--line); }
 .admin-entry-list a {
   display: flex;
@@ -1651,6 +1665,21 @@ a.admin-card:hover {
 }
 
 /* Interaction polish */
+.theme-transitioning body,
+.theme-transitioning body * {
+  transition: background-color 260ms ease, color 260ms ease,
+    border-color 260ms ease, fill 260ms ease, stroke 260ms ease;
+}
+@keyframes theme-icon-turn {
+  from { transform: rotate(-35deg) scale(.7); opacity: .35; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+.theme-icon-switching .icon { animation: theme-icon-turn 260ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-transitioning body,
+  .theme-transitioning body * { transition: none; }
+  .theme-icon-switching .icon { animation: none; }
+}
 .sidebar nav a,
 .social-nav a,
 .icon-button,

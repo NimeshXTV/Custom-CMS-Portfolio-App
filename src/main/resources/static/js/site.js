@@ -12,11 +12,26 @@
   theme?.addEventListener("click", () => {
     const value =
       document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = value;
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion) {
+      root.classList.add("theme-transitioning");
+      theme.classList.remove("theme-icon-switching");
+      void theme.offsetWidth;
+      theme.classList.add("theme-icon-switching");
+    }
+    root.dataset.theme = value;
     try {
       localStorage.setItem("portfolio-theme-v2", value);
     } catch (_) {}
     syncTheme();
+    if (!reducedMotion) {
+      clearTimeout(theme.transitionTimer);
+      theme.transitionTimer = setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+        theme.classList.remove("theme-icon-switching");
+      }, 300);
+    }
   });
   const indiaTime = document.querySelector("#india-time");
   if (indiaTime) {

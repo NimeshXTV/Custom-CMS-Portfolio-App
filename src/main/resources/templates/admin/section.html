@@ -69,14 +69,23 @@
           </article>
 
           <article class="admin-panel" th:if="${!#maps.isEmpty(section.fields)}">
-            <h2>Words on the page</h2>
-            <p class="hint">Change the text and save it to update the public site.</p>
+            <h2 th:text="${sectionId == 'site' ? 'Site text' : 'Words on the page'}"></h2>
+            <p class="hint" th:text="${sectionId == 'site' ? 'Edit the description, footer, and clock label here.' : 'Change the text and save it to update the public site.'}"></p>
             <form class="admin-section-form" th:action="@{/admin/section/{id}/text(id=${sectionId})}" method="post">
-              <div class="field" th:each="field:${section.fields}">
+              <div class="field" th:each="field:${primaryFields}">
                 <label th:for="${field.key}" th:text="${field.value}"></label>
                 <textarea th:id="${field.key}" th:name="${field.key}"
                           th:text="${texts[field.key]}" rows="2" maxlength="10000"></textarea>
               </div>
+              <details class="admin-extra-fields" th:if="${!#maps.isEmpty(extraFields)}">
+                <summary>More labels and messages <span th:text="${'(' + #maps.size(extraFields) + ')'}"></span></summary>
+                <p class="hint">Navigation, search, contact form, and other short labels.</p>
+                <div class="field" th:each="field:${extraFields}">
+                  <label th:for="${field.key}" th:text="${field.value}"></label>
+                  <textarea th:id="${field.key}" th:name="${field.key}"
+                            th:text="${texts[field.key]}" rows="2" maxlength="10000"></textarea>
+                </div>
+              </details>
               <button class="button primary" type="submit">Save changes</button>
             </form>
           </article>
