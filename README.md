@@ -32,37 +32,8 @@ Click the thumbnail above to watch the complete project demonstration.
 
 ## Application Flow
 
-```text
-┌──────────────┐       ┌──────────────────┐
-│   Visitor    │       │  Administrator   │
-└──────┬───────┘       └────────┬─────────┘
-       │                        │
-       v                        v
-┌──────────────┐       ┌──────────────────┐
-│Public Website│       │   Admin Login    │
-│Home          │       └────────┬─────────┘
-│Writings      │                │
-│Projects      │                v
-└──────┬───────┘       ┌──────────────────┐
-       │                │ Admin Dashboard │
-       │                │ Articles        │
-       │                │ Projects        │
-       │                │ Profile / Media │
-       │                └────────┬─────────┘
-       └──────────────┬─────────┘
-                      v
-            ┌────────────────────┐
-            │ Spring Boot App    │
-            └─────────┬──────────┘
-                      v
-            ┌────────────────────┐
-            │ PostgreSQL Database│
-            └─────────┬──────────┘
-                      v
-            ┌────────────────────┐
-            │ /health → UptimeRobot │
-            └────────────────────┘
-```
+ <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/22faf901-49b0-4141-a316-3f38692ba637" />
+
 
 ## Architecture
 
